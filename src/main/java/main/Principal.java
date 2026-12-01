@@ -22,7 +22,7 @@ public class Principal {
         vista.setVisible(true);
         
         //Concurrencia.
-        String filepath = "Little_Bee_(Instrumental).wav";
+        String filepath = "little_bee.wav";
         tocarMusica(filepath);
         
     }
