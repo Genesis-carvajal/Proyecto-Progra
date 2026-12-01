@@ -29,7 +29,7 @@ public class Principal {
 
     private static void tocarMusica(String location) {
         try {
-            File musicPath = new File(location);
+            File musicPath = new File("src/resources/little_bee.wav" +location);
             if (musicPath.exists()) {
                 AudioInputStream audioInput = AudioSystem.getAudioInputStream(musicPath);
                 Clip clip = AudioSystem.getClip();
