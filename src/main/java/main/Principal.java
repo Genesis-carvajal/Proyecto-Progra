@@ -5,6 +5,10 @@
 package main;
 
 import vista.VistaPrincipal;
+import java.io.File;
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.Clip;
+import javax.sound.sampled.AudioSystem;
 
 /**
  *
@@ -16,7 +20,25 @@ public class Principal {
 
         VistaPrincipal vista = new VistaPrincipal();
         vista.setVisible(true);
-
+        
+        //Concurrencia.
+        String filepath = "Little_Bee_(Instrumental).wav";
+        tocarMusica(filepath);
+        
     }
 
-}
+    private static void tocarMusica(String location) {
+        try {
+            File musicPath = new File(location);
+            if (musicPath.exists()) {
+                AudioInputStream audioInput = AudioSystem.getAudioInputStream(musicPath);
+                Clip clip = AudioSystem.getClip();
+                clip.open(audioInput);
+                clip.start();
+            }
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }//Fin método.
+
+}//Fin clase.
